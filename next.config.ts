@@ -1,7 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    remotePatterns: [
+      { protocol: 'https', hostname: 'missionmb.com' },
+      { protocol: 'https', hostname: 'design.missionmb.com' },
+      // Add CDN domains here as they are identified
+    ],
+  },
 };
 
 export default nextConfig;

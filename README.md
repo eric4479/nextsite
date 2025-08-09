@@ -1,62 +1,81 @@
-# Next.js Framework Starter
+# Mission Metal Buildings Website (Next.js + Cloudflare Pages)
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/next-starter-template)
+Marketing & lead generation site for Mission Metal Buildings, modeled after missionmb.com. Built with Next.js 15 (App Router), Tailwind CSS (v4), and deployed using OpenNext on Cloudflare Pages/Workers.
 
-<!-- dash-content-start -->
+## Implemented Features
+* Core static pages: Home, Products, Gallery, FAQ, About, Privacy Policy, Terms of Service, Accessibility
+* Category landing pages: Commercial Buildings, Metal Garages, Agricultural Barns, Carports
+* Homepage sections: Hero, Why Choose, Process, Solutions (categories), Comparison Table, Testimonials, FAQ Preview, Final CTA
+* TypeScript content models + seed data (features, process steps, FAQs, testimonials, categories)
+* Structured Data (JSON-LD): Organization (global), FAQ (full FAQ page), Project Gallery (ItemList), Articles (per post)
+* Sitemap (`/sitemap.xml`) & robots (`/robots.txt`)
+* SEO defaults: dynamic title template, Open Graph, Twitter card
+* Responsive, mobile nav, accessible accordions (details/summary)
 
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app). It's deployed on Cloudflare Workers as a [static website](https://developers.cloudflare.com/workers/static-assets/).
-
-This template uses [OpenNext](https://opennext.js.org/) via the [OpenNext Cloudflare adapter](https://opennext.js.org/cloudflare), which works by taking the Next.js build output and transforming it, so that it can run in Cloudflare Workers.
-
-<!-- dash-content-end -->
-
-Outside of this repo, you can start a new project with this template using [C3](https://developers.cloudflare.com/pages/get-started/c3/) (the `create-cloudflare` CLI):
-
-```bash
-npm create cloudflare@latest -- --template=cloudflare/templates/next-starter-template
-```
-
-A live public deployment of this template is available at [https://next-starter-template.templates.workers.dev](https://next-starter-template.templates.workers.dev)
+## Roadmap / Next Steps
+* Replace Gallery placeholder SVGs with real project images (optimize via `next/image` remote domains)
+* Article content (replace placeholders) + MDX migration
+* Replace placeholder copy with finalized marketing content
+* Add social profiles to Organization JSON-LD
+* Add canonical tag & analytics (e.g., Plausible/GA) if required
+* Performance pass (Lighthouse ≥ 90 all categories) & alt text for images
 
 ## Getting Started
-
-First, run:
-
 ```bash
 npm install
-# or
-yarn install
-# or
-pnpm install
-# or
-bun install
-```
-
-Then run the development server (using the package manager of your choice):
-
-```bash
 npm run dev
 ```
+Visit http://localhost:3000
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Build & Preview
+```bash
+npm run build
+npm start
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy (Cloudflare Pages)
+Set build command: `npm run build`
+Output: (handled by OpenNext adapter). Ensure project connected to repo; pushes to `main` deploy automatically.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Content Editing
+Edit structured content in `src/content/*.ts`.
+Add or modify homepage sections under `src/sections/home` then import into `app/page.tsx`.
 
-## Deploying To Production
+## Adding Blog (Future)
+1. Create `src/content/articles.ts` or MDX files under `content/blog/*.mdx`.
+2. Add route: `app/blog/[slug]/page.tsx` using dynamic params.
+3. Extend sitemap generation with posts.
 
-| Command                           | Action                                       |
-| :-------------------------------- | :------------------------------------------- |
-| `npm run build`                   | Build your production site                   |
-| `npm run preview`                 | Preview your build locally, before deploying |
-| `npm run build && npm run deploy` | Deploy your production site to Cloudflare    |
+## SEO Notes
+* Title template: `%s | Mission Metal Buildings`
+* Add per-page `description` metadata as pages gain real content
+* Extend `organizationJsonLd` with logo & social URLs
+* Add BreadcrumbList structured data
+* Inject Article / Breadcrumb JSON-LD for blog once added
 
-## Learn More
+## Image Domains
+Configured in `next.config.ts` (`missionmb.com`, `design.missionmb.com`). Add CDN domains if image hosting changes.
 
-To learn more about Next.js, take a look at the following resources:
+## Accessibility Checklist (Ongoing)
+* Provide alt text for all non-decorative images
+* Maintain heading hierarchy (H1 per page, H2 sections)
+* Ensure color contrast (primary palette designed for WCAG AA)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Tech Stack
+* Next.js 15 App Router
+* React 19
+* Tailwind CSS v4 inline theme tokens
+* TypeScript
+* OpenNext Cloudflare adapter
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+## Scripts
+| Script | Purpose |
+| ------ | ------- |
+| dev | Local development server |
+| build | Production build |
+| start | Start built app locally |
+| deploy | OpenNext build + deploy via Cloudflare (Workers) |
+| preview | Preview OpenNext bundle locally |
+
+## License
+Proprietary – internal project scaffold for Mission Metal Buildings.
