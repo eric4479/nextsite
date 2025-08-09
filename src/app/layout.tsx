@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   },
   description: "Premium, code-compliant metal buildings throughout Florida: commercial, garages, barns, carports. Free quotes & 3D designer.",
   metadataBase: new URL("https://missionmb.com"),
+  alternates: { canonical: '/' },
   openGraph: {
     title: "Mission Metal Buildings",
     description: "Premium, code-compliant metal buildings throughout Florida.",
